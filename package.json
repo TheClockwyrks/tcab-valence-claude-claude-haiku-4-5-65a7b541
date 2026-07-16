@@ -3,8 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "description": "Valence — a chemistry-themed tower-defense game that runs entirely in the browser, whose art, effects, and audio the build produces itself.",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
   "dependencies": {
-    "@test-cabinet/particle-runtime": "file:./.tcab/packages/@test-cabinet/particle-runtime"
+    "@test-cabinet/particle-runtime": "file:./.tcab/packages/@test-cabinet/particle-runtime",
+    "@types/node": "^26.1.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.1.5"
   },
   "devDependencies": {
     "playwright": "1.61.0"
