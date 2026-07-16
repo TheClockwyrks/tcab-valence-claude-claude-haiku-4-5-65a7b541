@@ -38,6 +38,7 @@ export interface Tower {
   selected: boolean;
   rotation: number;
   fireAnimation: number;
+  fireTimer?: number;
 }
 
 export interface Projectile {

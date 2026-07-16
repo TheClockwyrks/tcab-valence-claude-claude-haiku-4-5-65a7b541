@@ -42,7 +42,7 @@ export default class Simulation {
 
     // Update projectiles and handle collisions
     for (let projectile of this.projectiles) {
-      this.updateProjectile(projectile, dt);
+      this.updateProjectile(projectile, gameState, dt);
     }
 
     // Update effects
@@ -129,7 +129,7 @@ export default class Simulation {
     tower.fireAnimation = Math.max(0, tower.fireAnimation - dt);
   }
 
-  private updateProjectile(projectile: Projectile, dt: number) {
+  private updateProjectile(projectile: Projectile, gameState: GameState, dt: number) {
     const dx = projectile.targetX - projectile.x;
     const dy = projectile.targetY - projectile.y;
     const dist = Math.sqrt(dx * dx + dy * dy);
@@ -140,7 +140,7 @@ export default class Simulation {
       if (projectile.targetId) {
         const target = this.units.find(u => u.id === projectile.targetId);
         if (target) {
-          this.damageUnit(target, projectile.damage);
+          this.damageUnit(target, gameState, projectile.damage);
         }
       }
     } else {
@@ -151,13 +151,15 @@ export default class Simulation {
     }
   }
 
-  private damageUnit(unit: Unit, damage: number) {
+  private damageUnit(unit: Unit, gameState: GameState, damage: number) {
     if (unit.shells <= 0) return;
     unit.shells -= damage;
     this.addEffect('spark', unit.x, unit.y);
     if (unit.shells <= 0) {
       unit.removed = true;
-      // TODO: Add energy reward
+      // Award energy
+      gameState.addEnergy(unit.energy);
+      gameState.addScore(unit.energy);
     }
   }
 
