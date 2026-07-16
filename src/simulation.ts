@@ -65,8 +65,35 @@ export default class Simulation {
   }
 
   private spawnWaveUnit(gameState: GameState) {
-    const types: UnitType[] = ['atom', 'atom', 'atom', 'dimer', 'noble'];
-    const type = types[Math.floor(Math.random() * types.length)];
+    let type: UnitType;
+    const round = gameState.currentRound;
+
+    // Vary unit types based on round progression
+    if (round < 3) {
+      // Early rounds: mostly atoms
+      const rand = Math.random();
+      type = rand < 0.8 ? 'atom' : (rand < 0.95 ? 'dimer' : 'atom');
+    } else if (round < 7) {
+      // Mid game: introduce heavier units
+      const rand = Math.random();
+      const options: UnitType[] = ['atom', 'atom', 'dimer', 'polymer', 'noble', 'isotope'];
+      type = options[Math.floor(rand * options.length)];
+    } else if (round < 15) {
+      // Late game: more variety
+      const rand = Math.random();
+      const options: UnitType[] = ['atom', 'dimer', 'polymer', 'noble', 'isotope', 'chelate', 'shroud'];
+      type = options[Math.floor(rand * options.length)];
+    } else {
+      // Final rounds: all types including boss potential
+      const rand = Math.random();
+      if (rand < 0.1) {
+        type = 'macromass';
+      } else {
+        const options: UnitType[] = ['atom', 'polymer', 'isotope', 'chelate', 'shroud'];
+        type = options[Math.floor(Math.random() * options.length)];
+      }
+    }
+
     const pathIndex = this.roundUnitsSpawned % this.currentMap!.previewPaths.length;
     this.spawnUnit(type, pathIndex);
     this.roundUnitsSpawned++;
